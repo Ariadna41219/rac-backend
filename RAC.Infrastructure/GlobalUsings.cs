@@ -1,0 +1,10 @@
+global using System;
+global using System.Collections.Generic;
+global using System.Linq;
+global using System.Threading.Tasks;
+global using Microsoft.EntityFrameworkCore;
+global using RAC.Application.DTOs;
+global using RAC.Application.Interfaces;
+global using RAC.Domain.Entities;
+global using RAC.Domain.Enums;
+global using RAC.Infrastructure.Data;
