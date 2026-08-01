@@ -65,7 +65,12 @@ public class AppDbContext : DbContext
             .WithMany(i => i.Contratos)
             .HasForeignKey(c => c.InmobiliariaId)
             .OnDelete(DeleteBehavior.Restrict);
-
+        // ForoComentario — evitar múltiples rutas de eliminación en cascada
+        mb.Entity<ForoComentario>()
+            .HasOne(c => c.Autor)
+            .WithMany()
+            .HasForeignKey(c => c.AutorId)
+            .OnDelete(DeleteBehavior.Restrict);
         // Columnas decimal
         mb.Entity<Plan>().Property(p => p.PrecioMensual).HasColumnType("decimal(18,2)");
         mb.Entity<Contrato>().Property(c => c.MontoAlquiler).HasColumnType("decimal(18,2)");
