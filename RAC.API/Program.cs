@@ -70,9 +70,10 @@ builder.Services.AddScoped<IMercadoPagoService,  MercadoPagoService>();
 builder.Services.AddCors(opt => opt.AddPolicy("RACPolicy", policy =>
     policy
         .WithOrigins(
-            "http://localhost:5173",   // Vite dev
-            "https://rac.com.ar"
-        )
+    "http://localhost:5173",
+    "https://rac.com.ar",
+    "https://rac-frontend-rac5.vercel.app"
+)
         .AllowAnyHeader()
         .AllowAnyMethod()
         .AllowCredentials()));        // Requerido por SignalR
