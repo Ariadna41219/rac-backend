@@ -65,7 +65,7 @@ builder.Services.AddScoped<IAdminService,        AdminService>();
 builder.Services.AddScoped<IForoService,         ForoService>();
 builder.Services.AddScoped<IWhatsAppService,     WhatsAppService>();
 builder.Services.AddScoped<IMercadoPagoService,  MercadoPagoService>();
-
+builder.Services.AddScoped<IEmailService, EmailService>();
 // ── CORS ───────────────────────────────────────────────────
 builder.Services.AddCors(opt => opt.AddPolicy("RACPolicy", policy =>
     policy

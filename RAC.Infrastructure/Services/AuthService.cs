@@ -6,11 +6,12 @@ public class AuthService : IAuthService
 {
     private readonly AppDbContext _db;
     private readonly IJwtService  _jwt;
-
-    public AuthService(AppDbContext db, IJwtService jwt)
+    private readonly IEmailService _email;
+    public AuthService( AppDbContext db,IJwtService jwt,IEmailService email)
     {
-        _db  = db;
+        _db = db;
         _jwt = jwt;
+        _email = email;
     }
 
     public async Task<AuthResponseDto> RegistrarInmobiliariaAsync(RegistroInmobiliariaDto dto)
@@ -55,7 +56,12 @@ public class AuthService : IAuthService
         };
         _db.Usuarios.Add(admin);
         await _db.SaveChangesAsync();
-
+        await _email.NotificarNuevoRegistroAsync(
+    inmobiliaria.RazonSocial,
+    inmobiliaria.CUIT,
+    inmobiliaria.Email,
+    inmobiliaria.Telefono
+);
         var token = _jwt.GenerarToken(admin, inmobiliaria, planFree.Nombre, planFree.LimiteBusquedasMensuales);
         return new AuthResponseDto(token, _jwt.GenerarRefreshToken(),
             admin.Email, $"{admin.Nombre} {admin.Apellido}",
